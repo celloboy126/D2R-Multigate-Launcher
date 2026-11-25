@@ -14,11 +14,20 @@ By **celloboy126**, with Codex.
 
 **New in 0.17.10:** Regular follow verifies the full game name and can retry a game-unavailable error. Set the interval and limit under Configure → Make / join.
 
-**New in 0.17.11:** Batched follower inputs, password reuse across regular joins, and secure follower submission while the lobby host loads. [Release notes](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/tag/v0.17.11)
+**New in 0.17.12:** Refreshed lowHD/QoL bundles, faster mod-aware navigation and optional waypoint broadcasts after follower arrivals. [Release notes](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/tag/v0.17.12)
+
+## November 25 update
+
+All five standalone ZIPs match the mod packages bundled in Multigate 0.17.12. This refresh includes the JSON-drawn panel/button work, updated screen and chat badges, gold controls and keyboard shortcuts. Main/partial include the recent applicable particle and texture reductions; already-disabled filler effects stay disabled. Partial also receives main's extended roomtile guide-light pattern and empty overrides for unused UI sprites and music to keep extracted-data expansion smaller. Other hand-placed lighting remains variant-specific.
+
+- **Partial:** use the lowest graphics settings. Private in-game remakes can still produce a black world; use the normal lobby workflow if that occurs. Do not restore the culled shaders to work around it.
+- **Mod hotkeys:** the Loot Filter shortcut can travel toward Act IV River of Flame when in waypoint range with line of sight, using the updated mod and `-txt`. Set its binding consistently across accounts (V is the launcher default). The quest-panel clean exit uses the configured Quest binding (launcher default Y). Restart D2R after replacing mod files.
+- **Experimental launcher option:** Configure → Make/Join → “Broadcast waypoint hotkey after follower arrivals (test)” is off by default. It presses the configured key on the active maker and the arriving support; a second checkbox includes other arriving followers. It may move the active character. Automatic mode only; secure mode keeps its no-arrival-read behavior. With the option on, ordinary broadcasting can reach active support characters during travel. Support-only physical-key isolation is not provided, and automatic broadcast travel still needs wider testing.
+
 
 ## lowHD / QoL mod downloads
 
-**Last updated: November 12, 2026.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.11.12)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.11.12/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.11.12/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.11.12/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.11.12/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.11.12/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
+**Last updated: November 25, 2026.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.11.25)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
 
 **November 12 refresh:** lowHDpartial ships 16 empty cinematic video/audio files to avoid copying about 2.15 GiB of duplicate assets during layering. All five variants include the gold screen and panel badges and rectangular player-count markers.
 
@@ -218,7 +227,7 @@ for suggestions, bug reports and language requests. Include version, mod,
 resolution, action and error text; never post passwords, login tokens or profiles.
 
 Built by celloboy126 on jsp / Nexus Mods / Traderie, with Codex. Inspired by
-shupershuff's D2R launcher, Gimli's Tinymod, mininexus mod, numerous modders on
+shupershuff's D2R launcher, Gimli's Tinymod, [miniS](https://www.caimogu.cc/post/2345582.html) by [老司机阿猫](https://www.caimogu.cc/user/560236.html) on Caimogu, numerous modders on
 inven. Third-party notices are included in the package's `licenses`.
 
 Optional support: [Venmo @celloboy126](https://venmo.com/celloboy126).
