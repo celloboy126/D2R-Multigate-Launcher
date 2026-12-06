@@ -14,20 +14,23 @@ By **celloboy126**, with Codex.
 
 **New in 0.17.10:** Regular follow verifies the full game name and can retry a game-unavailable error. Set the interval and limit under Configure → Make / join.
 
-**New in 0.17.12:** Refreshed lowHD/QoL bundles, faster mod-aware navigation and optional waypoint broadcasts after follower arrivals. [Release notes](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/tag/v0.17.12)
+**New in 0.18.0:** Fresh mods, scouting and navigation improvements, more reliable make/join, and the bundled custom-mod compatibility guide.
 
-## November 25 update
 
-All five standalone ZIPs match the mod packages bundled in Multigate 0.17.12. This refresh includes the JSON-drawn panel/button work, updated screen and chat badges, gold controls and keyboard shortcuts. Main/partial include the recent applicable particle and texture reductions; already-disabled filler effects stay disabled. Partial also receives main's extended roomtile guide-light pattern and empty overrides for unused UI sprites and music to keep extracted-data expansion smaller. Other hand-placed lighting remains variant-specific.
+## December 6 update
 
-- **Partial:** use the lowest graphics settings. Private in-game remakes can still produce a black world; use the normal lobby workflow if that occurs. Do not restore the culled shaders to work around it.
-- **Mod hotkeys:** the Loot Filter shortcut can travel toward Act IV River of Flame when in waypoint range with line of sight, using the updated mod and `-txt`. Set its binding consistently across accounts (V is the launcher default). The quest-panel clean exit uses the configured Quest binding (launcher default Y). Restart D2R after replacing mod files.
-- **Experimental launcher option:** Configure → Make/Join → “Broadcast waypoint hotkey after follower arrivals (test)” is off by default. It presses the configured key on the active maker and the arriving support; a second checkbox includes other arriving followers. It may move the active character. Automatic mode only; secure mode keeps its no-arrival-read behavior. With the option on, ordinary broadcasting can reach active support characters during travel. Support-only physical-key isolation is not provided, and automatic broadcast travel still needs wider testing.
+Fresh lowHD/QoL packages are bundled with Multigate 0.18.0. This update improves visual recognition, make/join reliability, navigation configuration, and lowHDpartial town surfaces and character-selection scenery. QoL restores the original in-game panels while retaining its quick make/join lobby, and omits redundant stock assets when layered over extracted data.
+
+Scouting builds on recent groundbreaking work by Balance/taste12 on Inven on the Summoner arrow. Thanks to their work and the wider modding community.
+
+- **MPQ tool:** the release includes the lightweight D2R MPQ Converter for packing/unpacking mod folders. **lowHDpartial has demonstrated improved performance in true MPQ form** in the author's testing; results depend on hardware and setup. Close D2R before converting/swapping a mod and retain a backup.
+- **Hotkeys:** the mod's Loot Filter shortcut is fixed travel toward Act IV River of Flame, a common Battle Orders meeting point. It does not follow an arbitrary selected waypoint destination. Match the game's key binding to the launcher setting.
+- Restart D2R after replacing mods. Keep partial on the lowest graphics settings. Preserve existing mod overrides when copying extracted assets.
 
 
 ## lowHD / QoL mod downloads
 
-**Last updated: November 25, 2026.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.11.25)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.11.25/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
+**Last updated: December 6, 2026.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.06)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
 
 **November 12 refresh:** lowHDpartial ships 16 empty cinematic video/audio files to avoid copying about 2.15 GiB of duplicate assets during layering. All five variants include the gold screen and panel badges and rectangular player-count markers.
 
@@ -237,3 +240,7 @@ Optional support: [Venmo @celloboy126](https://venmo.com/celloboy126).
 ## Optional lowHDpartial expansion
 
 After installing partial and extracting game data, use **Configure → lowHD / QoL mods → Copy extracted data into lowHDpartial**. The launcher previews missing-file count and disk space. It copies from `Data/global`, `Data/hd` and `Data/local`, preserving every existing partial asset, empty override and mod build marker. No other mod is expanded. Launch with `-mod lowHDpartial`; `-direct` is not needed. This can use tens of GB of additional disk space. A permitted bundled-mod update replaces the mod folder, so update extracted data and repeat the copy afterward. Loading improvements depend on storage and the assets being used.
+
+## Custom mod compatibility
+
+Open **Custom mod make/join compatibility guide** in Make/Join → Details & Behavior, or read [the guide online](docs/CUSTOM-MOD-MAKE-JOIN.md). The guide is included with installer and portable downloads.
