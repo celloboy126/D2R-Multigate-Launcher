@@ -1,5 +1,11 @@
 # D2R Multigate Launcher
 
+## December 9 update
+
+Multigate 0.18.17 fixes cold follower joins with empty game-name/password fields, improves background BO waypoint travel and help-panel join retries, and sends mass waypoint travel once. It also improves capture sharing and automatic tomb recognition and removes the experimental far-tele hotkey.
+
+The mod release includes [d2r_downscale.py](https://github.com/celloboy126/lowHD/blob/main/d2r_downscale.py), a texture-downscaling utility with additional experimental functions. Review notes are included directly in the file; those notes do not change its behavior. Keep backups and review the options before processing a mod. The lightweight MPQ Converter remains included; lowHDpartial has demonstrated improved performance in true MPQ form in the author's testing.
+
 Launch and manage your D2R accounts, share configurable macros, and set up
 lowHD/QoL mods from one self-contained Windows tool.
 
@@ -30,7 +36,7 @@ Scouting builds on recent groundbreaking work by Balance/taste12 on Inven on the
 
 ## lowHD / QoL mod downloads
 
-**Last updated: December 6, 2026.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.06)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.12.06/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
+**Last updated: December 9, 2026.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.09)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.12.09/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.12.09/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.12.09/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.12.09/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.12.09/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
 
 **November 12 refresh:** lowHDpartial ships 16 empty cinematic video/audio files to avoid copying about 2.15 GiB of duplicate assets during layering. All five variants include the gold screen and panel badges and rectangular player-count markers.
 
