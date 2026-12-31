@@ -1,5 +1,78 @@
 # D2R Multigate Launcher
 
+## Multigate 0.19.0 · December 31, 2026
+
+[Installer](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/download/v0.19.0/D2R-Multigate-Launcher-0.19.0-Setup.exe) · [Portable ZIP](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/download/v0.19.0/D2R-Multigate-Launcher-0.19.0-Portable.zip) · [Checksums](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/download/v0.19.0/SHA256SUMS.txt) · [한국어](https://github.com/celloboy126/D2R-Multigate-Launcher/blob/main/README.ko.md)
+
+### Setting up a group
+
+1. Keep a backup of your configuration and any customized mod folders. Close the old launcher before installing. Existing extracted mod folders need to be updated separately through the mod installer or a fresh extraction. Reapply personal edits after updating.
+2. Configure each account, select its mod and check the launch arguments. Test one character first. Choose the account that will make or join games, then enable Follow for the other eligible accounts. Excluded, benched and parked accounts have their own participation rules.
+3. For ordinary fillers, enable **Low-resource idle** in account details. Multigate gives a newly detected window ten seconds to finish starting up. Afterward it minimizes an inactive client when work permits. Switching to it or starting a workflow wakes it. Capture, active input and ongoing routines can hold it awake. The thumbnail idle marker follows actual automatic minimization.
+4. Use **Ctrl+J** from an account already in the desired game to bring eligible followers in. Make/Join can start from gameplay, the lobby or character selection where configured. Help-panel entry is the default for applicable follower joins and takes precedence over the quest-panel exit route. Followers can submit together. Use the stagger setting if simultaneous submissions are too demanding.
+
+### Entry timing and foreground controls
+
+These are delays before checking the result of a submission. They do not delay sending Enter to the next eligible client. Lobby transitions are checked separately.
+
+| Account | Help join | Other game entry | Later checks |
+| --- | ---: | ---: | ---: |
+| Active source | No added background delay | No added background delay | Workflow-specific |
+| Active BO or Enchant support | 5 s | 3 s | 300 ms |
+| Ordinary background account | 7 s | 5 s | 1 s |
+
+Once the source is confirmed in-game, its buff sequence can run locally while followers load. Follow, Broadcast, maker/joiner, overlay, thumbnail and stopwatch controls are available during this wait. Starting another make/join sequence is still blocked. Keep the source focused. Stop Actions cancels the current operation. The reduced capture rate is intended to reduce frame and input interruptions when several clients are loading together.
+
+### Background support and waypoints
+
+Assign Battle Orders or Enchant, select the destination and configure movement bindings. Use the tested **1920 × 1200 client**, readable normal centered automap and English game UI for automatic travel. Unlock the act and waypoint first. Test one support before adding more. Enchant provides positioning only. BO can travel and cast outside town according to its selected delivery mode.
+
+The support worker waits for a confirmed entry and a usable HUD. It can start before ordinary fillers finish. It registers visible map landmarks, walks the route, stops near the waypoint and calculates a click from a fresh frame. For the tested borderless layout it can temporarily align the background window under the current pointer, deliver the click and restore the window. It checks the waypoint panel, act tab and destination rows before selecting a destination. A manual pointer move can interrupt alignment. If travel stalls, check client dimensions, map visibility, English labels, key bindings and waypoint access first.
+
+**Loot Filter travel is currently broken and defaults to off.** Leave “Use waypoint hotkey for support travel” unchecked under BO barb & enchantress setup. An existing saved opt-in is retained. This experimental shortcut concerns River of Flame. Normal waypoint clicks remain available.
+
+### What changed in idle mode
+
+Idle uses minimization. It does not suspend D2R, impose a hard RAM limit or change process priorities. The startup grace period avoids minimizing a window during its initial resize. If Windows briefly reports no foreground window on restore, the launcher allows a short settling interval. It does not repeatedly force windows behind the active game. An exact cropped borderless startup layout can be fitted back to the monitor. Force-windowed accounts are excluded from that correction. Performance still depends on the number of clients and the machine.
+
+## Choosing a mod and using the automap
+
+| Package | Best fit | Navigation in this release |
+| --- | --- | --- |
+| lowHDmain | Active play with substantial scene and effect reductions | Map overlay, symbols and in-world entrance cues |
+| lowHDpartial | Active play with more terrain, walls and objects retained | Map overlay, symbols and in-world entrance cues |
+| QoL | A mostly original HD presentation with targeted interface changes | Map overlay and symbols, without the added in-world chevrons and auras |
+| lowHDfiller | A secondary client that needs little visual detail | No new navigation overlay |
+| lowHDmin | A minimal client where visual information is a low priority | No new navigation overlay |
+
+**For a filler using any of the five mods, turn off automatic automap opening on game entry in D2R's in-game settings.** Leave the map closed when the client is just occupying a slot. That avoids drawing the map and its visible layers on every frame. Background effects and other game work can still run. A support character that needs to navigate should use the normal centered map at readable brightness. Multigate may open it during travel.
+
+**Online use carries risk.** Main, partial and QoL can reveal information outside the ordinary display. Treat those builds as uncharted territory for online play. The author considers min and filler lower risk based on experience with graphics reductions. Past experience cannot establish what Blizzard will permit. No version, file rename or launcher setting guarantees account safety. Use the unmodified game if you need to avoid mod-related risk.
+
+[How to remove navigation or stop static areas filling in on entry](https://github.com/celloboy126/lowHD/blob/main/CLEANUP.md) · [Download all five packages](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.31)
+
+## How navigation works
+
+**The navigation mod does not read D2R process memory.** It runs without Multigate. It ships as replacement game data and compiled graphics shaders loaded by D2R. There is no companion scanner opening the game process, reading character structures, following pointers or querying a server for the map. Like every shader, these programs read data in graphics resources supplied by the game. That distinction matters because the renderer can contain useful information that the ordinary interface never shows.
+
+### Three different things you see on the map
+
+1. **Preset geometry.** D2R builds levels from authored map pieces. The two copies of `global/excel/lvlprest.txt` in these mods enable the `AutoMap` field on additional presets. When D2R instantiates one of these pieces, it can put its geometry on the automap immediately. A fixed level can consequently look explored on arrival. In a generated level, the effect depends on which pieces the game has instantiated. The town tile artwork and the automap drawing rules are separate from this flag.
+2. **Directions and destination symbols.** The modified light-processing passes use scene information supplied to the GPU. They recognize the camera and landing area, test candidate map layouts against observations, and use level-specific rules for rooms, connections, entrances and exits. For supported layouts, the shader code can infer a procedural map seed from the scene and reproduce relevant room-generation decisions. It can then predict a target before that target is visible. Known static targets use stored layout information. Observed waypoint locations and transitions between areas can refine the result. A direction line points toward a target. It does not guarantee a walkable path through the intervening terrain.
+3. **Monsters, bosses and combat cues.** The monster, skill, stat, state and missile tables work together. Extra marker effects encode recognizable signals in the scene's light data. The shader looks for those signals and groups them by position. The resulting overlay uses dots and symbols for enemies, bosses, affixes and immunity information. The boss glyph replaces the old letter label. These indicators depend on the game supplying the corresponding scene data. An empty patch of map is no guarantee that it is safe.
+
+### How the picture reaches the screen
+
+The compute overrides `cs_light_bin_c.bin` and `cs_light_grid_c.bin` participate in the game's tiled lighting pipeline. The navigation work is folded into this pipeline. It writes compact records into space in the graphics buffers and retains limited history so a result can survive between frames. The lighting and attenuation stages carry the signals forward. The UI vertex and pixel shaders handle placement and drawing, translating map-relative positions into the current view and rendering the lines, markers and symbols. The five shader overrides must match the marker tables. Mixing versions can leave misleading symbols or missing effects.
+
+For example, a fixed area can already have walls drawn because of its preset flags while a predicted exit is still being resolved. Conversely, the overlay can point through a blank part of a generated map. A monster dot is a separate observation again. Closing the automap hides its display. It does not undo preset discovery or unload the shaders. Removing only the preset overrides leaves the directional and monster systems installed.
+
+**Limits.** An ambiguous landing, difficulty, changed game build, nonstandard layout, map scale or another mod replacing the same resources can produce a wrong direction or missing marker. Expect a short settling period after transitions. Verify the actual entrance before committing to it. Navigation here is the mod's display feature. Multigate's support travel is a separate feature that observes rendered window images, checks landmarks, and sends movement and interaction inputs.
+
+Navigation was inspired by **gjy991229 on GitHub**. Other inspirations include Balance/taste12 and the contributors credited in each mod's modinfo file.
+
+## Earlier releases and reference
+
 ## December 17 update
 
 Multigate 0.18.18 refreshes all five bundled mods, improves scouting reliability and map startup, and reduces rendering and capture overhead.
@@ -34,13 +107,13 @@ Fresh lowHD/QoL packages are bundled with Multigate 0.18.0. This update improves
 Scouting builds on recent groundbreaking work by Balance/taste12 on Inven on the Summoner arrow. Thanks to their work and the wider modding community.
 
 - **MPQ tool:** the release includes the lightweight D2R MPQ Converter for packing/unpacking mod folders. **lowHDpartial has demonstrated improved performance in true MPQ form** in the author's testing; results depend on hardware and setup. Close D2R before converting/swapping a mod and retain a backup.
-- **Hotkeys:** the mod's Loot Filter shortcut is fixed travel toward Act IV River of Flame, a common Battle Orders meeting point. It does not follow an arbitrary selected waypoint destination. Match the game's key binding to the launcher setting.
+- **Support travel** uses ordinary waypoint clicks by default. The experimental Loot Filter travel shortcut is currently broken.
 - Restart D2R after replacing mods. Keep partial on the lowest graphics settings. Preserve existing mod overrides when copying extracted assets.
 
 
 ## lowHD / QoL mod downloads
 
-**Last updated: December 17, 2026.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.17)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.12.17/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.12.17/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.12.17/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.12.17/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.12.17/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
+**Last updated: December 31, 2026.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.31)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
 
 **November 12 refresh:** lowHDpartial ships 16 empty cinematic video/audio files to avoid copying about 2.15 GiB of duplicate assets during layering. All five variants include HUD/panel recognition markers and rectangular player-count markers.
 
@@ -210,7 +283,7 @@ macros are also available. No game-process memory is read or written, and no gam
 code is injected. This is not Blizzard approval or a guarantee against enforcement;
 read **Configure → How scripts operate** and choose which features to use.
 
-Support navigation has its strongest test coverage at **1920 × 1200**, with a readable normal centered automap and English game UI. Authored town-to-waypoint routes for Acts I–V and all waypoint destinations are enabled, along with Act I just outside town. Other resolutions and destinations still need wider community testing. Enchantress positioning can also stay in towns; **automatic Enchant casting remains disabled**. Changes wait for the next scripted game entry. Town waypoint opening and panel selection use background clicks; the game's own panel-opening cursor shift is immediately reversed. Older interaction fallbacks may briefly borrow the pointer. Unavailable acts/waypoints show an error and select Act I outside for the next game. Make/join has broader calibration support than support navigation.
+Automatic support navigation currently requires **1920 × 1200**, with a readable normal centered automap and English game UI. Authored town-to-waypoint routes for Acts I–V and all waypoint destinations are enabled, along with Act I just outside town. Other resolutions are unsupported for automatic support travel. Enchantress positioning can also stay in towns; **automatic Enchant casting remains disabled**. Changes wait for the next scripted game entry. Town waypoint opening and panel selection use background clicks; the game's own panel-opening cursor shift is immediately reversed. Older interaction fallbacks may briefly borrow the pointer. Unavailable acts/waypoints show an error and select Act I outside for the next game. Make/join has broader calibration support than support navigation.
 
 Language packs include advanced operating help; community review is welcome and
 untranslated messages fall back to English.
