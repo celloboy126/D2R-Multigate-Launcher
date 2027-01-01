@@ -2,7 +2,7 @@
 
 ## Multigate 0.19.0 · December 31, 2026
 
-[Installer](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/download/v0.19.0/D2R-Multigate-Launcher-0.19.0-Setup.exe) · [Portable ZIP](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/download/v0.19.0/D2R-Multigate-Launcher-0.19.0-Portable.zip) · [Checksums](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/download/v0.19.0/SHA256SUMS.txt) · [한국어](https://github.com/celloboy126/D2R-Multigate-Launcher/blob/main/README.ko.md)
+[All Multigate files](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/tag/v0.19.0) · [한국어](https://github.com/celloboy126/D2R-Multigate-Launcher/blob/main/README.ko.md)
 
 ### Setting up a group
 
