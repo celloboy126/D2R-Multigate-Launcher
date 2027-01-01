@@ -1,14 +1,20 @@
 # D2R Multigate Launcher
 
-## Multigate 0.19.0 · December 31, 2026
+## Multigate 0.19.1 · January 1, 2027
 
-[All Multigate files](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/tag/v0.19.0) · [한국어](https://github.com/celloboy126/D2R-Multigate-Launcher/blob/main/README.ko.md)
+[All Multigate files](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/tag/v0.19.1) · [한국어](https://github.com/celloboy126/D2R-Multigate-Launcher/blob/main/README.ko.md)
+
+For in-game followers, we recommend **Use Help/Join for followers already in a game** with the bundled mod panels. Start with the defaults of **250 ms** for panel actions, **250 ms** from paste to Enter, and **0 ms** follower stagger. If a follower occasionally rejoins the previous game, increase the paste-to-Enter delay first. It replaces the usual wait for that step.
+
+- Followers can paste the full game name in parallel. The game name stays on the clipboard.
+- Make/Join has a two-column layout and a reset button. Reset clears the saved default password and keeps calibrations. Waypoint hotkey broadcasting remains broken.
+- Mini mode now offers Close for a running account when the same option is enabled in the full launcher.
 
 ### Setting up a group
 
 1. Keep a backup of your configuration and any customized mod folders. Close the old launcher before installing. Existing extracted mod folders need to be updated separately through the mod installer or a fresh extraction. Reapply personal edits after updating.
 2. Configure each account, select its mod and check the launch arguments. Test one character first. Choose the account that will make or join games, then enable Follow for the other eligible accounts. Excluded, benched and parked accounts have their own participation rules.
-3. For ordinary fillers, enable **Low-resource idle** in account details. Multigate gives a newly detected window ten seconds to finish starting up. Afterward it minimizes an inactive client when work permits. Switching to it or starting a workflow wakes it. Capture, active input and ongoing routines can hold it awake. The thumbnail idle marker follows actual automatic minimization.
+3. For ordinary fillers, enable **Low-resource idle** in account details. Multigate minimizes an inactive client after a brief idle period when work permits. Switching to it or starting a workflow wakes it. Capture, active input and ongoing routines can hold it awake. The thumbnail idle marker follows actual automatic minimization.
 4. Use **Ctrl+J** from an account already in the desired game to bring eligible followers in. Make/Join can start from gameplay, the lobby or character selection where configured. Help-panel entry is the default for applicable follower joins and takes precedence over the quest-panel exit route. Followers can submit together. Use the stagger setting if simultaneous submissions are too demanding.
 
 ### Entry timing and foreground controls
@@ -77,7 +83,7 @@ Scouting builds on recent groundbreaking work by Balance/taste12 on Inven on the
 
 ## lowHD / QoL mod downloads
 
-**Last updated: December 31, 2026.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.31)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
+**Last updated: January 1, 2027.** Download the standalone mods from the **[lowHD/QoL release Assets](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.31)**: [main](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDmain.zip), [filler](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDfiller.zip), [min](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDmin.zip), [partial](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/lowHDpartial.zip), or [QoL](https://github.com/celloboy126/lowHD/releases/download/v2026.12.31/QoL.zip). The launcher bundles all five variants. Its lowHDmin includes the Escape-menu fixes described below.
 
 **November 12 refresh:** lowHDpartial ships 16 empty cinematic video/audio files to avoid copying about 2.15 GiB of duplicate assets during layering. All five variants include HUD/panel recognition markers and rectangular player-count markers.
 
