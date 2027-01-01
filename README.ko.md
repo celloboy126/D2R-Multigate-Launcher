@@ -1,8 +1,10 @@
 # lowHD / QoL 및 D2R Multigate Launcher 한국어 안내
 
-## 2026년 12월 31일 · Multigate 0.19.0 및 모드 5종
+## 2027년 1월 1일 · Multigate 0.19.1 및 모드 5종
 
-[모드 다운로드](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.31) · [런처 다운로드](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/tag/v0.19.0) · [내비게이션 해제 안내](https://github.com/celloboy126/lowHD/blob/main/CLEANUP.md)
+[모드 다운로드](https://github.com/celloboy126/lowHD/releases/tag/v2026.12.31) · [런처 다운로드](https://github.com/celloboy126/D2R-Multigate-Launcher/releases/tag/v0.19.1) · [내비게이션 해제 안내](https://github.com/celloboy126/lowHD/blob/main/CLEANUP.md)
+
+게임 내 추종 계정에는 도움말/참가를 권장합니다. 패널 동작 간격 250ms, 붙여넣기 후 Enter 대기 250ms, 계정 간 입장 간격 0ms로 시작하세요. 이전 게임에 다시 입장한다면 붙여넣기 후 대기 시간을 먼저 늘리세요. 게임 이름은 클립보드에 남습니다. 기본값 복원 시 저장된 기본 비밀번호는 지워지지만 보정 정보는 유지됩니다. 미니 모드도 실행 중인 계정의 닫기 설정을 따릅니다. 순간이동진 단축키 동시 전송은 현재 작동하지 않습니다.
 
 **어떤 모드를 쓰든 인원 채우기 전용 계정은 게임 설정에서 입장 시 자동 지도 열기를 끄고 지도를 닫아 두는 것이 좋습니다.** 이동 지원 캐릭터는 중앙의 일반 자동 지도를 읽을 수 있도록 밝기를 조절하세요.
 
